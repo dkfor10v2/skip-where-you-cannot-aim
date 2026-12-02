@@ -66,6 +66,9 @@ python3 simulation/simulate.py 6 10 1 --eps 1e-4     # N=6 injections, 10 trials
 python3 experiment/analysis/device_eval.py --classes              # fault classes, skipped instructions, data of Fig. 4
 python3 experiment/analysis/device_eval.py --cells none --N 8     # a single entry
 ```
+`experiment/figures/plot_alignment.py` draws the trace-alignment figure for delays between rounds (b = 6) from the
+heatmaps of the captured traces and `experiment/data/localization-per-trace.csv` (round starts found by the method of
+TBW21 in each trace).
 
 ## Device experiment setup
 
