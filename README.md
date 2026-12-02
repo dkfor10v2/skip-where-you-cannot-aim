@@ -19,14 +19,14 @@ ninth-round S-box layer of a bitsliced implementation is skipped, without knowin
 
 ## Requirements
 
-Python 3.10+ with `numpy`, `scipy`, `matplotlib`, `unicorn==2.1.1`; `arm-none-eabi` GCC 13.2 and binutils;
+Python 3.10+ with `numpy`, `scipy`, `matplotlib`, `unicorn==2.1.4`; `arm-none-eabi` GCC 13.2 and binutils;
 GNU `as` for x86-64 (Käsper–Schwabe code only). The capture scripts additionally need `chipwhisperer` (6.0) and `pycryptodome`.
 
 ```
 pip install -r requirements.txt
 ```
 
-Third-party implementations are not redistributed; see `third_party/README.md` for where to place them.
+The analyzed third-party implementations are included in `third_party/` under their own licenses (`third_party/README.md`).
 
 ## Reproducing the results
 
@@ -49,7 +49,7 @@ H(D_MC^(4)) and the four-byte information are Monte-Carlo estimates (3·10^6 sam
 ```
 python3 run_sched.py sbox_115_renamed; python3 run_sched.py sbox_d16c     # circuits scheduled with the SS16 scheduler
 sh build_ctaes.sh; python3 uc_ctaes.py                                     # ctaes SubBytes, GCC 13.2 -O2
-python3 uc_ks.py                                                           # Käsper–Schwabe, needs ks/ (third_party/README.md)
+python3 uc_ks.py                                                           # Käsper–Schwabe, x86-64 GNU as
 python3 ../stats.py ss16 ../../attack/template_ss16.npz                    # likewise for F_<name>.pkl
 ```
 
@@ -71,7 +71,7 @@ python3 experiment/analysis/device_eval.py --cells none --N 8     # a single ent
 
 Target: STM32F415 on ChipWhisperer CW308 (UFO), 7.37 MHz; ChipWhisperer-Husky for clock glitches (`clock_xor`) and power
 measurement. The firmware (`experiment/firmware/`) wraps `AES_128_encrypt_ctr` of SS16 in SimpleSerial and raises the
-trigger around it; build it inside the ChipWhisperer firmware tree with
+trigger around it; copy `third_party/ss16/aes_128_ctr_bs.s` next to it and build it inside the ChipWhisperer firmware tree with
 ```
 make PLATFORM=CW308_STM32F4 CRYPTO_TARGET=NONE                         # no delays
 make PLATFORM=CW308_STM32F4 CRYPTO_TARGET=NONE DELAY=between DELAY_BITS=6
@@ -97,3 +97,8 @@ Glitch parameters used in the paper (`ext_offset` in target cycles from the trig
 | inside, b = 6 / 7 / 8 | 13733 / 22174 / 39077 | 8 / 8 / 8 | 28 / 32 / 28 |
 
 The key is used only to evaluate the experiment (fault classes and success); the attack itself uses ciphertext pairs only.
+
+## License
+
+Code: MIT (`LICENSE`). Data in `experiment/data/`, `simulation/results/`, and `attack/template_ss16.npz`: CC BY 4.0
+(`LICENSE-DATA`). Third-party code in `third_party/`: see `third_party/README.md`.

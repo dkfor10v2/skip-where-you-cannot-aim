@@ -3,7 +3,7 @@
 import os, sys, csv, glob, json, collections
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 HERE = os.path.dirname(os.path.abspath(__file__)); out = sys.argv[1] if len(sys.argv) > 1 else '.'
-plt.rcParams.update({'font.family': 'serif', 'mathtext.fontset': 'stix', 'font.size': 8, 'axes.linewidth': 0.6, 'xtick.major.width': 0.6, 'ytick.major.width': 0.6})
+plt.rcParams.update({'font.family': 'STIXGeneral', 'mathtext.fontset': 'stix', 'font.size': 8, 'axes.linewidth': 0.6, 'xtick.major.width': 0.6, 'ytick.major.width': 0.6})
 BLUE, ORANGE, AQUA, INK, GRID = '#257de0', '#f47230', '#00b894', '#333333', '#e6e6e6'
 def style(ax, ticks):
     ax.set_xscale('log'); ax.set_xticks(ticks); ax.set_xticklabels([str(t) for t in ticks]); ax.minorticks_off()

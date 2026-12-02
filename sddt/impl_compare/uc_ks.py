@@ -2,7 +2,7 @@ import os, sys; _d = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = 
 import sys,re,subprocess,tempfile,numpy as np,pickle; 
 from unicorn import *; from unicorn.x86_const import *; import unicorn.x86_const as XC
 from ks_build import asm,mn,params; from circuits import SBOX
-txt=open('ks/aes-gcm-128-const-intel64-20090611/process_bytes.s').read().split('\n')
+txt=open(os.path.join(_d, '..', '..', 'third_party', 'ks', 'aes-gcm-128-const-intel64-20090611', 'process_bytes.s')).read().split('\n')
 ins=[l.strip() for l in txt if re.match(r'\s*\w+\s',l) and not l.strip().startswith('#') and not l.strip().startswith('.')]
 mm=[i.split()[0] for i in ins]
 hits=[k for k in range(len(mm)-len(mn)) if mm[k:k+len(mn)]==mn]

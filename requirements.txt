@@ -1,7 +1,7 @@
 numpy>=1.26
 scipy>=1.11
 matplotlib>=3.8
-unicorn==2.1.1
+unicorn==2.1.4
 # device experiment only
 chipwhisperer==6.0.0
 pycryptodome>=3.19

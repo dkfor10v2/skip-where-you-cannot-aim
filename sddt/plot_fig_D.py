@@ -6,7 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 P = np.load(os.path.join(HERE, '..', 'attack', 'template_ss16.npz'))['P']; D = P.mean(0)
 HW = np.array([bin(v).count('1') for v in range(256)]); out = sys.argv[1] if len(sys.argv) > 1 else 'fig_D_ss16_log.pdf'
 np.savetxt(os.path.splitext(out)[0] + '.csv', np.c_[np.arange(256), D, HW], delimiter=',', header='delta,D,hamming_weight', comments='', fmt=['%d', '%.8e', '%d'])
-plt.rcParams.update({'font.family': 'serif', 'font.size': 8})
+plt.rcParams.update({'font.family': 'STIXGeneral', 'mathtext.fontset': 'stix', 'font.size': 8})
 fig, ax = plt.subplots(figsize=(3.5, 1.9)); x = np.arange(256)
 ax.bar(x[HW != 1], D[HW != 1], width=1.0, color='#34495e', label='other')
 ax.bar(x[HW == 1], D[HW == 1], width=1.0, color='#c0392b', label='HW = 1')
