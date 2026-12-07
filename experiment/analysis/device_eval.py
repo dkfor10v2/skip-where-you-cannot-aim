@@ -1,7 +1,7 @@
-"""Section VII: fault classes, measured pi, and the success rates of Fig. 4 from the device records.
+"""Section VII: fault classes, measured pi, and the success rates of Fig. 5 from the device records.
    For each key, the first 30 faulty ciphertexts (C' != C) in collection order form its pool; for each N, 100 attempts
    (key = trial mod 20) run the attack on N ciphertexts drawn from the pool without replacement. At N = 30 the five
-   attempts of a key use the same pool. Seeds follow the original evaluation, so the rates match Fig. 4 exactly.
+   attempts of a key use the same pool. Seeds follow the original evaluation, so the rates match Fig. 5 exactly.
    usage: python3 device_eval.py [--cells none,between-db6,...] [--N 4,5,6,8,10,20,30] [--eps 1e-4] [--classes]"""
 import os, sys, json, argparse, collections, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', '..', 'attack')); sys.path.insert(0, HERE)

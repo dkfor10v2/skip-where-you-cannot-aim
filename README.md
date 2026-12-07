@@ -72,8 +72,9 @@ python3 sfa/sfa_sim.py 15 1000,1500,2000,3000 21      # SEI over a column with t
 **Device experiment (Sec. VII, Fig. 5).** `experiment/data/records/` holds every injection of the experiment
 (key, counter block, correct and faulty ciphertext, glitch parameters).
 ```
-python3 experiment/analysis/device_eval.py --classes              # fault classes, skipped instructions, data of Fig. 4
+python3 experiment/analysis/device_eval.py --classes              # fault classes, skipped instructions, data of Fig. 5
 python3 experiment/analysis/device_eval.py --cells none --N 8     # a single entry
+python3 experiment/analysis/out_of_model.py                       # Sec. VII-E: pairs outside the skip model (output in out_of_model_results.txt)
 ```
 `experiment/figures/plot_alignment.py` draws Fig. 4 (delays between rounds, b = 8) from the aligned trace windows in
 `experiment/figures/alignment_windows_between-db8.npz`; given the full profiling traces as a second argument, it

@@ -1,0 +1,7 @@
+Output of out_of_model.py (2026-12-07):
+between-db6: in-model pairs per pool 2.0 (min 0, max 5); keys recovered from in-model pairs only 1/20, from out-of-model pairs only 20/20; out-of-model faulty ciphertexts with an unchanged byte of the ninth-round S-box output 74% of 1148
+between-db7: in-model pairs per pool 1.3 (min 0, max 4); keys recovered from in-model pairs only 2/20, from out-of-model pairs only 14/20; out-of-model faulty ciphertexts with an unchanged byte of the ninth-round S-box output 66% of 1424
+between-db8: in-model pairs per pool 1.4 (min 0, max 4); keys recovered from in-model pairs only 1/20, from out-of-model pairs only 19/20; out-of-model faulty ciphertexts with an unchanged byte of the ninth-round S-box output 49% of 1574
+inside-db6: in-model pairs per pool 2.4 (min 1, max 4); keys recovered from in-model pairs only 1/20, from out-of-model pairs only 14/20; out-of-model faulty ciphertexts with an unchanged byte of the ninth-round S-box output 78% of 1304
+inside-db7: in-model pairs per pool 1.4 (min 0, max 3); keys recovered from in-model pairs only 0/20, from out-of-model pairs only 15/20; out-of-model faulty ciphertexts with an unchanged byte of the ninth-round S-box output 76% of 900
+inside-db8: in-model pairs per pool 8.3 (min 5, max 11); keys recovered from in-model pairs only 16/20, from out-of-model pairs only 5/20; out-of-model faulty ciphertexts with an unchanged byte of the ninth-round S-box output 67% of 714
