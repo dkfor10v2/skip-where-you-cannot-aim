@@ -11,11 +11,12 @@ ninth-round S-box layer of a bitsliced implementation is skipped, without knowin
 | Directory | Contents | Paper |
 |---|---|---|
 | `attack/` | Key recovery (`core.py`: two-byte scores, cycle score T, candidate list, rescoring J, inverse key schedule), AES reference, and the instruction-level SDDT of the target (`template_ss16.npz`) | Sec. V |
-| `sddt/` | Instruction-level SDDT by binary emulation (Unicorn, one instruction replaced by a NOP), validation against the full implementation, distribution statistics, Fig. 1 | Sec. IV, VI-A, App. A–B |
+| `sddt/` | Instruction-level SDDT by binary emulation (Unicorn, one instruction replaced by a NOP), validation against the full implementation, distribution statistics, Fig. 1, full SDDT (Fig. 6) | Sec. IV, VI-A, App. A–B |
 | `sddt/impl_compare/` | SDDTs of other bitsliced S-box codes | Sec. VI-D (Table III) |
 | `simulation/` | Key-recovery simulation and its results | Sec. VI (Fig. 2, Table II), Sec. VII-F |
-| `plot_success.py` | Figures of the success rate over the number of faults | Fig. 2, Fig. 4 |
-| `experiment/` | Firmware with random delays, capture scripts for ChipWhisperer-Husky, device records, and their evaluation | Sec. VII (Fig. 4) |
+| `sfa/` | Comparison with a statistical fault attack on faulty ciphertexts only (information per ciphertext and a reduced-key simulation) | Sec. V-A |
+| `plot_success.py` | Figures of the success rate over the number of ciphertext pairs | Fig. 2, Fig. 5 |
+| `experiment/` | Firmware with random delays, capture scripts for ChipWhisperer-Husky, device records, and their evaluation | Sec. VII (Fig. 3–5) |
 
 ## Requirements
 
@@ -41,7 +42,8 @@ python3 sddt/validate_ss16.py         # 127/127 context-free instructions exact,
 ```
 python3 sddt/section4_stats.py
 python3 sddt/plot_fig_D.py fig_D_ss16_log.pdf
-python3 plot_success.py .             # Fig. 2 (simulation) and Fig. 4 (device) success rates
+python3 sddt/plot_fig_sddt.py fig_sddt_ss16.pdf   # Fig. 6 (App. A), the full instruction-level SDDT
+python3 plot_success.py .             # Fig. 2 (simulation) and Fig. 5 (device) success rates
 ```
 H(D_MC^(4)) and the four-byte information are Monte-Carlo estimates (3·10^6 samples, standard error about 0.005 bits).
 
@@ -60,13 +62,20 @@ sh simulation/run_all.sh                             # re-runs all trials with t
 python3 simulation/simulate.py 6 10 1 --eps 1e-4     # N=6 injections, 10 trials, seed 1
 ```
 
-**Device experiment (Sec. VII, Fig. 4).** `experiment/data/records/` holds every injection of the experiment
+**Statistical fault attack on faulty ciphertexts only (Sec. V-A).** `sfa/results/` holds the 30 trials reported in the paper
+(seeds 21 and 22, 15 trials each; about 15 minutes per seed on one core, 0.6 GB of memory per process).
+```
+python3 sfa/sfa_info.py                               # bits per faulty ciphertext: one byte, one column, device instruction
+python3 sfa/sfa_sim.py 15 1000,1500,2000,3000 21      # SEI over a column with two of its four K10 bytes guessed
+```
+
+**Device experiment (Sec. VII, Fig. 5).** `experiment/data/records/` holds every injection of the experiment
 (key, counter block, correct and faulty ciphertext, glitch parameters).
 ```
 python3 experiment/analysis/device_eval.py --classes              # fault classes, skipped instructions, data of Fig. 4
 python3 experiment/analysis/device_eval.py --cells none --N 8     # a single entry
 ```
-`experiment/figures/plot_alignment.py` draws Fig. 5 (delays between rounds, b = 8) from the aligned trace windows in
+`experiment/figures/plot_alignment.py` draws Fig. 4 (delays between rounds, b = 8) from the aligned trace windows in
 `experiment/figures/alignment_windows_between-db8.npz`; given the full profiling traces as a second argument, it
 recomputes these windows from the round starts in `experiment/data/localization-per-trace.csv`.
 

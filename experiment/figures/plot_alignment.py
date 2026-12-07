@@ -1,4 +1,4 @@
-"""Fig. 5: profiling traces with delays between rounds (b = 8), aligned at the trigger and at the round start found in
+"""Fig. 4: profiling traces with delays between rounds (b = 8), aligned at the trigger and at the round start found in
    each trace by the method of TBW21, and the spread of the detected start.
    usage: python3 plot_alignment.py [out.pdf]                       (from alignment_windows_between-db8.npz)
           python3 plot_alignment.py out.pdf traces-between-db8.npy  (recompute the windows from the full traces)"""
