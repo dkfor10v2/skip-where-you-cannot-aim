@@ -1,4 +1,4 @@
-"""Figures of the success rate over the number of ciphertext pairs: simulation (Fig. 2, Sec. VI) and device (Fig. 5, Sec. VII).
+"""Figures of the success rate over the number of ciphertext pairs: simulation (Fig. 2, Sec. VI) and device (Fig. 6, Sec. VII).
    usage: python3 plot_success.py [outdir]   -> fig_success_sim.pdf, fig_success_device.pdf"""
 import os, sys, csv, glob, json, collections
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
