@@ -13,7 +13,7 @@ ninth-round S-box layer of a bitsliced implementation is skipped, without knowin
 | `attack/` | Key recovery (`core.py`: two-byte scores, cycle score T, candidate list, rescoring J, inverse key schedule), AES reference, and the instruction-level SDDT of the target (`template_ss16.npz`) | Sec. V |
 | `sddt/` | Instruction-level SDDT by binary emulation (Unicorn, one instruction replaced by a NOP), validation against the full implementation, distribution statistics, Fig. 1, full SDDT (Fig. 7) | Sec. IV, VI-A, App. A–B |
 | `sddt/impl_compare/` | SDDTs of other bitsliced S-box codes | Sec. VI-D (Table III) |
-| `simulation/` | Key-recovery simulation and its results | Sec. VI (Fig. 2, Table II), Sec. VII-F |
+| `simulation/` | Key-recovery simulation and its results, including the template-mismatch check | Sec. VI (Fig. 2, Table II), Sec. VII-F, Sec. VIII |
 | `sfa/` | Comparison with a statistical fault attack on faulty ciphertexts only (information per ciphertext and a reduced-key simulation) | Sec. V-A |
 | `plot_success.py` | Figures of the success rate over the number of ciphertext pairs | Fig. 2, Fig. 6 |
 | `experiment/` | Firmware with random delays, capture scripts for ChipWhisperer-Husky, device records, and their evaluation | Sec. VII (Fig. 3–6) |
@@ -60,6 +60,14 @@ python3 ../stats.py ss16 ../../attack/template_ss16.npz                    # lik
 python3 simulation/tables.py                         # prints the data of Fig. 2, Table II, and the fixed-instruction comparison
 sh simulation/run_all.sh                             # re-runs all trials with the same seeds (1-2 hours on two cores)
 python3 simulation/simulate.py 6 10 1 --eps 1e-4     # N=6 injections, 10 trials, seed 1
+```
+
+**Template mismatch (Sec. VIII, Knowledge of the code).** Skips in the 115-gate and depth-16 circuits, attacked with the
+SS16 template; `simulation/results/template_mismatch.jsonl` holds the 2 x 100 trials reported in the paper. First create
+`F_sbox_115_renamed.pkl` and `F_sbox_d16c.pkl` with `run_sched.py` inside `sddt/impl_compare/` (see Table III below).
+```
+python3 simulation/template_mismatch.py 6 100 206 sbox_115_renamed   # 83% master-key success
+python3 simulation/template_mismatch.py 6 100 306 sbox_d16c          # 86%
 ```
 
 **Statistical fault attack on faulty ciphertexts only (Sec. V-A).** `sfa/results/` holds the 30 trials reported in the paper
